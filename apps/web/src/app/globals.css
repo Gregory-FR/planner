@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light dark;
+  --ink: #1d2a25;
+  --muted: #5a6962;
+  --page: #f4f6f4;
+  --surface: #ffffff;
+  --sunken: #ebefec;
+  --line: #d6ddd8;
+  --accent: #93265a;
+  --accent-strong: #741b46;
+  --accent-soft: #f7e6ee;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --ink: #e8eeea;
+    --muted: #a0aea7;
+    --page: #111714;
+    --surface: #1a221e;
+    --sunken: #141b17;
+    --line: #313c36;
+    --accent: #f08cb8;
+    --accent-strong: #f7aecd;
+    --accent-soft: #3d2230;
+    --on-accent: #2b0a19;
+    --danger: #ff9d94;
   }
 }
 
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-figtree);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

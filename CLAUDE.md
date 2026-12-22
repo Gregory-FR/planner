@@ -30,7 +30,10 @@ Project instructions for Claude working in this repository.
 - **Frontend:** Next.js (App Router, React, Tailwind CSS) in `apps/web`.
 - **Backend:** NestJS in `apps/api` (ESM, Vitest, oxlint).
 - **Shared code:** `packages/shared` for types and contracts used by both apps.
-- **Database (planned):** PostgreSQL.
+- **Database:** PostgreSQL with Drizzle. Tables are in `apps/api/src/database/*.schema.ts`.
+- **Login:** Better Auth, mounted inside the API at `/api/auth`.
+- **Food text:** Gemini (`GeminiFoodInterpreter`), falling back to `RuleBasedFoodInterpreter`.
+- **Calories:** USDA FoodData Central.
 
 ## Layout
 
@@ -43,7 +46,16 @@ packages/
 ```
 
 - In `apps/api`, organize by feature module (`src/<feature>/`), each with its own controller, service, and repository behind an interface.
+- In `apps/web`, features live in `src/features/<feature>/`; files in `src/app` only wire routes to them.
+- Validation schemas and calculations used by both apps go in `packages/shared`.
+- Every API route needs a login unless marked `@Public()`. Always scope queries by `householdId`.
 - Put new shared libraries under `packages/`, named `@planner/<name>`.
+
+## Testing
+
+- Work test-first: write a failing test, then the code.
+- Unit tests sit beside the code as `*.spec.ts(x)`. API end-to-end tests are in `apps/api/test` and run on an in-process Postgres, so no database is needed.
+- Never call Gemini, USDA or a mail server from a test.
 
 ## Commands
 
@@ -52,7 +64,9 @@ Run from the repo root:
 - `pnpm install`: install dependencies
 - `pnpm dev`: run web and API in watch mode
 - `pnpm build`: build everything
-- `pnpm test`: run tests
+- `pnpm test`: run unit and end-to-end tests
 - `pnpm lint`: lint everything
+- `pnpm --filter @planner/api db:generate --name <change>`: write a migration after changing a table
+- `pnpm db:migrate`: apply migrations
 
 Each app also has its own `AGENTS.md` with framework notes; read it before working in that app.

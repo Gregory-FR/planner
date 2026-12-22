@@ -67,6 +67,12 @@ describe('Shopping list and weekly email', () => {
     expect(html).not.toContain('<b>nuts');
   });
 
+  it('admits it when no mail server is set up', async () => {
+    t.mailer.delivers = false;
+    await greg.post('/api/shopping-list/email?from=2026-12-27').expect(503);
+    t.mailer.delivers = true;
+  });
+
   it('retries a failed email later without repeating the others', async () => {
     const send = vi
       .spyOn(t.mailer, 'send')

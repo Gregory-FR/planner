@@ -1,4 +1,8 @@
-import { Inject, Injectable } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { weekFrom, type ShoppingList } from '@planner/shared';
 import { AppConfig } from '../config/app-config.js';
 import { Mailer } from '../mail/mailer.js';
@@ -23,6 +27,18 @@ export class ShoppingListService {
       ...range,
       items: buildShoppingItems(planned.flatMap((meal) => meal.ingredients)),
     };
+  }
+
+  /** For people waiting on the result, so it never claims a logged email went out. */
+  async emailNow(
+    householdId: string,
+    from: string,
+    recipient: { email: string; name: string },
+  ): Promise<void> {
+    if (!this.mailer.delivers) {
+      throw new ServiceUnavailableException('Email is not set up yet');
+    }
+    await this.email(await this.forWeek(householdId, from), recipient);
   }
 
   email(

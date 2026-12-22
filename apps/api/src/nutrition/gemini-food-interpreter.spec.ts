@@ -31,8 +31,8 @@ describe('GeminiFoodInterpreter', () => {
     expect(await make(fetchFn).interpret('2 lbs chiken brest')).toEqual([food]);
 
     const [url, init] = fetchFn.mock.calls[0]!;
-    expect(String(url)).toContain('/models/some-model:generateContent');
-    expect(String(url)).not.toContain('secret-key');
+    expect(url as string).toContain('/models/some-model:generateContent');
+    expect(url as string).not.toContain('secret-key');
     expect(init!.body).toContain('2 lbs chiken brest');
   });
 

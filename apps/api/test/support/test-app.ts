@@ -16,7 +16,7 @@ import { WeeklyEmailScheduler } from '../../src/weekly-email/weekly-email.schedu
 const ORIGIN = 'http://localhost:3000';
 
 export class FakeMailer extends Mailer {
-  readonly delivers = true;
+  delivers = true;
   readonly sent: MailMessage[] = [];
 
   send(message: MailMessage): Promise<void> {

@@ -27,11 +27,10 @@ export class ShoppingListController {
 
   @Post('email')
   @HttpCode(204)
-  async email(
+  email(
     @CurrentMember() member: Member,
     @Query({ schema: shoppingListQuerySchema }) { from }: ShoppingListQuery,
   ): Promise<void> {
-    const list = await this.shoppingList.forWeek(member.householdId, from);
-    await this.shoppingList.email(list, member);
+    return this.shoppingList.emailNow(member.householdId, from, member);
   }
 }
