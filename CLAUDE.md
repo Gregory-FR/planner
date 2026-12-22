@@ -22,3 +22,37 @@ Project instructions for Claude working in this repository.
   - **Interface segregation**: small, focused interfaces over large general ones.
   - **Dependency inversion**: depend on abstractions; inject concrete implementations.
 - Apply general OOP best practices: encapsulation, composition over inheritance, and clear separation between domain logic, persistence, and presentation.
+
+## Stack
+
+- **Language:** TypeScript everywhere.
+- **Monorepo:** pnpm workspaces + Turborepo.
+- **Frontend:** Next.js (App Router, React, Tailwind CSS) in `apps/web`.
+- **Backend:** NestJS in `apps/api` (ESM, Vitest, oxlint).
+- **Shared code:** `packages/shared` for types and contracts used by both apps.
+- **Database (planned):** PostgreSQL.
+
+## Layout
+
+```
+apps/
+  web/        Next.js frontend
+  api/        NestJS API
+packages/
+  shared/     Shared types and contracts
+```
+
+- In `apps/api`, organize by feature module (`src/<feature>/`), each with its own controller, service, and repository behind an interface.
+- Put new shared libraries under `packages/`, named `@planner/<name>`.
+
+## Commands
+
+Run from the repo root:
+
+- `pnpm install`: install dependencies
+- `pnpm dev`: run web and API in watch mode
+- `pnpm build`: build everything
+- `pnpm test`: run tests
+- `pnpm lint`: lint everything
+
+Each app also has its own `AGENTS.md` with framework notes; read it before working in that app.
