@@ -11,6 +11,7 @@ import { configureApp } from '../../src/configure-app.js';
 import { DATABASE } from '../../src/database/database.js';
 import * as schema from '../../src/database/schema.js';
 import { Mailer, type MailMessage } from '../../src/mail/mailer.js';
+import { WeeklyEmailScheduler } from '../../src/weekly-email/weekly-email.scheduler.js';
 
 const ORIGIN = 'http://localhost:3000';
 
@@ -32,7 +33,8 @@ export class TestApp {
   ) {}
 
   static async start(
-    customize: (builder: TestingModuleBuilder) => TestingModuleBuilder = (b) => b,
+    customize: (builder: TestingModuleBuilder) => TestingModuleBuilder = (b) =>
+      b,
     env: Record<string, string> = {},
   ): Promise<TestApp> {
     const client = new PGlite();
@@ -55,7 +57,10 @@ export class TestApp {
       .overrideProvider(DATABASE)
       .useValue(db)
       .overrideProvider(Mailer)
-      .useValue(mailer);
+      .useValue(mailer)
+      // Tests decide when the weekly email runs, not the clock.
+      .overrideProvider(WeeklyEmailScheduler)
+      .useValue({});
     const module = await customize(builder).compile();
     const app = module.createNestApplication<NestExpressApplication>({
       bodyParser: false,

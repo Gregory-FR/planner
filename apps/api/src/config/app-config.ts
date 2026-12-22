@@ -8,7 +8,9 @@ const optionalText = z
 
 const envSchema = z
   .object({
-    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    NODE_ENV: z
+      .enum(['development', 'test', 'production'])
+      .default('development'),
     PORT: z.coerce.number().int().default(3001),
     DATABASE_URL: z.string().min(1),
     /** Public address of the web app, used for cookies and links in emails. */
@@ -25,13 +27,10 @@ const envSchema = z
     SMTP_URL: optionalText,
     MAIL_FROM: z.string().default('Planner <planner@localhost>'),
   })
-  .refine(
-    (env) => env.NODE_ENV !== 'production' || env.SIGNUP_ALLOWED_EMAILS,
-    {
-      path: ['SIGNUP_ALLOWED_EMAILS'],
-      message: 'Required in production: list who may register, or use *',
-    },
-  );
+  .refine((env) => env.NODE_ENV !== 'production' || env.SIGNUP_ALLOWED_EMAILS, {
+    path: ['SIGNUP_ALLOWED_EMAILS'],
+    message: 'Required in production: list who may register, or use *',
+  });
 
 type Env = z.infer<typeof envSchema>;
 
@@ -42,7 +41,9 @@ export class AppConfig {
   static fromEnv(source: Record<string, string | undefined>): AppConfig {
     const result = envSchema.safeParse(source);
     if (!result.success) {
-      throw new Error(`Invalid configuration\n${z.prettifyError(result.error)}`);
+      throw new Error(
+        `Invalid configuration\n${z.prettifyError(result.error)}`,
+      );
     }
     return new AppConfig(result.data);
   }

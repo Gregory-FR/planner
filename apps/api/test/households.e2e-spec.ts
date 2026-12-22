@@ -40,7 +40,11 @@ describe('Accounts and households', () => {
   });
 
   it('shares a household with an invited family member', async () => {
-    const stranger = { name: 'anna', email: 'anna@home.test', password: 'correct-horse' };
+    const stranger = {
+      name: 'anna',
+      email: 'anna@home.test',
+      password: 'correct-horse',
+    };
     await t.client().post('/api/auth/sign-up/email').send(stranger).expect(403);
 
     const greg = await t.signUp('greg');
@@ -52,8 +56,14 @@ describe('Accounts and households', () => {
     expect(t.mailer.sent.at(-1)).toMatchObject({ to: 'anna@home.test' });
     expect(t.mailer.sent.at(-1)!.text).toContain(token);
 
-    const details = await t.client().get(`/api/invitations/${token}`).expect(200);
-    expect(details.body).toEqual({ email: 'anna@home.test', invitedBy: 'greg' });
+    const details = await t
+      .client()
+      .get(`/api/invitations/${token}`)
+      .expect(200);
+    expect(details.body).toEqual({
+      email: 'anna@home.test',
+      invitedBy: 'greg',
+    });
 
     const anna = await t.signUp('anna');
     await anna.post(`/api/invitations/${token}/accept`).expect(201);
@@ -83,7 +93,10 @@ describe('Accounts and households', () => {
       emailWeekday: 5,
       emailHour: 9,
     });
-    await client.patch('/api/household').send({ timeZone: 'Mars/Base' }).expect(400);
+    await client
+      .patch('/api/household')
+      .send({ timeZone: 'Mars/Base' })
+      .expect(400);
     await client.patch('/api/household').send({ emailHour: 24 }).expect(400);
   });
 });

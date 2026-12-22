@@ -12,17 +12,25 @@ describe('UsdaCalorieDatabase', () => {
       new Response(
         JSON.stringify({
           foods: [
-            { description: 'A', foodNutrients: [energy(1062, 'kJ', 500), energy(1008, 'KCAL', 120)] },
+            {
+              description: 'A',
+              foodNutrients: [
+                energy(1062, 'kJ', 500),
+                energy(1008, 'KCAL', 120),
+              ],
+            },
             { description: 'B', foodNutrients: [energy(2047, 'KCAL', 99)] },
             { description: 'C', foodNutrients: [energy(1003, 'G', 3)] },
           ],
         }),
       ),
     );
-    expect(await new UsdaCalorieDatabase('key', fetchFn).search('egg')).toEqual([
-      { description: 'A', caloriesPer100g: 120 },
-      { description: 'B', caloriesPer100g: 99 },
-    ]);
+    expect(await new UsdaCalorieDatabase('key', fetchFn).search('egg')).toEqual(
+      [
+        { description: 'A', caloriesPer100g: 120 },
+        { description: 'B', caloriesPer100g: 99 },
+      ],
+    );
   });
 
   it('reports a failed request', async () => {

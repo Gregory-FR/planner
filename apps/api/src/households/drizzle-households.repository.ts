@@ -6,6 +6,8 @@ import {
   household,
   householdMember,
   invitation,
+  meal,
+  plannedMeal,
   user,
 } from '../database/schema.js';
 import {
@@ -104,7 +106,9 @@ export class DrizzleHouseholdsRepository extends HouseholdsRepository {
       const used = await tx
         .update(invitation)
         .set({ acceptedAt: now })
-        .where(and(eq(invitation.id, pending.id), isNull(invitation.acceptedAt)))
+        .where(
+          and(eq(invitation.id, pending.id), isNull(invitation.acceptedAt)),
+        )
         .returning();
       if (used.length === 0) return false;
       if (previousId === pending.householdId) return true;
@@ -119,6 +123,15 @@ export class DrizzleHouseholdsRepository extends HouseholdsRepository {
         .from(householdMember)
         .where(eq(householdMember.householdId, previousId));
       if (remaining.length === 0) {
+        const moved = { householdId: pending.householdId };
+        await tx
+          .update(meal)
+          .set(moved)
+          .where(eq(meal.householdId, previousId));
+        await tx
+          .update(plannedMeal)
+          .set(moved)
+          .where(eq(plannedMeal.householdId, previousId));
         await tx.delete(household).where(eq(household.id, previousId));
       }
       return true;

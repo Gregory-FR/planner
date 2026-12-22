@@ -13,7 +13,9 @@ export type AuthenticatedRequest = Request & { member?: Member };
 
 export const CurrentMember = createParamDecorator(
   (_: unknown, context: ExecutionContext): Member => {
-    const { member } = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    const { member } = context
+      .switchToHttp()
+      .getRequest<AuthenticatedRequest>();
     if (!member) throw new Error('CurrentMember was used on a public route');
     return member;
   },

@@ -56,7 +56,11 @@ export class HouseholdsService {
       expiresAt: new Date(Date.now() + INVITATION_DAYS * 86_400_000),
     });
     const url = `${this.config.env.APP_URL}/invite/${token}`;
-    return { email, url, emailed: await this.sendInvitation(inviter.name, email, url) };
+    return {
+      email,
+      url,
+      emailed: await this.sendInvitation(inviter.name, email, url),
+    };
   }
 
   async describeInvitation(token: string): Promise<InvitationDetails> {
@@ -117,5 +121,7 @@ function hashToken(token: string): string {
 }
 
 function invitationNotFound(): NotFoundException {
-  return new NotFoundException('This invitation has expired or was already used');
+  return new NotFoundException(
+    'This invitation has expired or was already used',
+  );
 }

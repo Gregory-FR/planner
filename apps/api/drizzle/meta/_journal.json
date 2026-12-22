@@ -8,6 +8,13 @@
       "when": 1797969622760,
       "tag": "0000_accounts_and_households",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797969840050,
+      "tag": "0001_meals_calendar_and_weekly_email",
+      "breakpoints": true
     }
   ]
 }

@@ -35,7 +35,9 @@ export class NutritionService {
       try {
         return await interpreter.interpret(text);
       } catch (error) {
-        this.logger.warn(`${interpreter.constructor.name} failed: ${String(error)}`);
+        this.logger.warn(
+          `${interpreter.constructor.name} failed: ${String(error)}`,
+        );
       }
     }
     throw new BadGatewayException('Could not read that. Please try again');
@@ -81,5 +83,7 @@ export class NutritionService {
 function isPlausible(match: CalorieMatch, estimate: number | null): boolean {
   if (estimate === null) return true;
   const difference = Math.abs(match.caloriesPer100g - estimate);
-  return difference <= Math.max(estimate * RELATIVE_TOLERANCE, ABSOLUTE_TOLERANCE);
+  return (
+    difference <= Math.max(estimate * RELATIVE_TOLERANCE, ABSOLUTE_TOLERANCE)
+  );
 }

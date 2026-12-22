@@ -25,7 +25,11 @@ const UNIT_BY_SPELLING = new Map(
   ),
 );
 const FRACTIONS: Record<string, string> = {
-  '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4',
+  '½': '1/2',
+  '⅓': '1/3',
+  '⅔': '2/3',
+  '¼': '1/4',
+  '¾': '3/4',
 };
 
 // Longest first, so "fl oz" and "grams" win over "l" and "g".
@@ -55,8 +59,10 @@ export class RuleBasedFoodInterpreter extends FoodInterpreter {
 
 function parseFood(text: string): InterpretedFood {
   const clean = text
-    .replace(/(\d)?([½⅓⅔¼¾])/g, (_, whole: string | undefined, char: string) =>
-      `${whole ? `${whole} ` : ''}${FRACTIONS[char]}`,
+    .replace(
+      /(\d)?([½⅓⅔¼¾])/g,
+      (_, whole: string | undefined, char: string) =>
+        `${whole ? `${whole} ` : ''}${FRACTIONS[char]}`,
     )
     .replace(/^[-*•]\s*/, '');
 
@@ -67,7 +73,11 @@ function parseFood(text: string): InterpretedFood {
   return toFood(clean);
 }
 
-function toFood(rawName: string, amount = '1', spelling?: string): InterpretedFood {
+function toFood(
+  rawName: string,
+  amount = '1',
+  spelling?: string,
+): InterpretedFood {
   const name = rawName.trim().slice(0, 120);
   const unit = (spelling && UNIT_BY_SPELLING.get(spelling)) || 'piece';
   const quantity = parseNumber(amount) || 1;
@@ -75,8 +85,7 @@ function toFood(rawName: string, amount = '1', spelling?: string): InterpretedFo
     name,
     quantity,
     unit,
-    grams:
-      dimensionOf(unit) === 'mass' ? toBaseQuantity(quantity, unit) : null,
+    grams: dimensionOf(unit) === 'mass' ? toBaseQuantity(quantity, unit) : null,
     searchTerm: name,
     estimatedCaloriesPer100g: null,
   };

@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Inject, Param, Patch, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import {
   householdSettingsSchema,
   inviteSchema,
@@ -8,7 +16,10 @@ import {
   type InvitationDetails,
   type InviteInput,
 } from '@planner/shared';
-import { CurrentMember, type Member } from '../auth/current-member.decorator.js';
+import {
+  CurrentMember,
+  type Member,
+} from '../auth/current-member.decorator.js';
 import { Public } from '../auth/public.decorator.js';
 import { HouseholdsService } from './households.service.js';
 

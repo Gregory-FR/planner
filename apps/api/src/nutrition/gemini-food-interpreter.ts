@@ -104,12 +104,14 @@ export class GeminiFoodInterpreter extends FoodInterpreter {
       },
     );
     if (!response.ok) {
-      throw new Error(`Gemini answered ${response.status}: ${await response.text()}`);
+      throw new Error(
+        `Gemini answered ${response.status}: ${await response.text()}`,
+      );
     }
     const reply = replySchema.parse(await response.json());
-    const json = reply.candidates[0]!.content.parts
-      .map((part) => part.text ?? '')
-      .join('');
+    const json = reply.candidates[0]!.content.parts.map(
+      (part) => part.text ?? '',
+    ).join('');
     return foodsSchema.parse(JSON.parse(json)).foods;
   }
 }

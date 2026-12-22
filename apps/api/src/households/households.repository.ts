@@ -21,7 +21,10 @@ export abstract class HouseholdsRepository {
   abstract ensureForUser(userId: string): Promise<string>;
   abstract findById(id: string): Promise<Household>;
   abstract findAll(): Promise<Household[]>;
-  abstract updateSettings(id: string, settings: HouseholdSettings): Promise<void>;
+  abstract updateSettings(
+    id: string,
+    settings: HouseholdSettings,
+  ): Promise<void>;
   abstract createInvitation(invitation: NewInvitation): Promise<void>;
   abstract findPendingInvitation(
     tokenHash: string,

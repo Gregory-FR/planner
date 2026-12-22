@@ -24,7 +24,10 @@ function serviceWith(
     { search } as CalorieDatabase,
   );
 }
-const found = (...matches: CalorieMatch[]) => () => Promise.resolve(matches);
+const found =
+  (...matches: CalorieMatch[]) =>
+  () =>
+    Promise.resolve(matches);
 const one = (food: InterpretedFood) => () => Promise.resolve([food]);
 
 describe('NutritionService', () => {
@@ -34,7 +37,13 @@ describe('NutritionService', () => {
       found({ description: 'Rice, cooked', caloriesPer100g: 128 }),
     );
     expect(await service.interpret('200g rice')).toEqual([
-      { name: 'rice', quantity: 200, unit: 'g', calories: 256, calorieSource: 'usda' },
+      {
+        name: 'rice',
+        quantity: 200,
+        unit: 'g',
+        calories: 256,
+        calorieSource: 'usda',
+      },
     ]);
   });
 
@@ -55,7 +64,9 @@ describe('NutritionService', () => {
       one(rice),
       found({ description: 'Rice crackers', caloriesPer100g: 416 }),
     );
-    const down = serviceWith(one(rice), () => Promise.reject(new Error('down')));
+    const down = serviceWith(one(rice), () =>
+      Promise.reject(new Error('down')),
+    );
     for (const service of [noFit, down]) {
       expect((await service.interpret('x'))[0]).toMatchObject({
         calories: 260,

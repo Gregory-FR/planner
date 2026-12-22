@@ -13,7 +13,10 @@ function reply(foods: unknown, finishReason = 'STOP') {
   return new Response(
     JSON.stringify({
       candidates: [
-        { finishReason, content: { parts: [{ text: JSON.stringify({ foods }) }] } },
+        {
+          finishReason,
+          content: { parts: [{ text: JSON.stringify({ foods }) }] },
+        },
       ],
     }),
   );
