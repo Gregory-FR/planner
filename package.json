@@ -6,7 +6,8 @@
     "dev": "turbo run dev start:dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "test": "turbo run test"
+    "test": "turbo run test test:e2e",
+    "db:migrate": "pnpm --filter @planner/api build && pnpm --filter @planner/api db:migrate"
   },
   "devDependencies": {
     "turbo": "^2"
