@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 import { AuthForm, type AuthMode } from "./auth-form";
+import { AuthLayout } from "./auth-layout";
 
 export function AuthPage({ mode }: { mode: AuthMode }) {
   const router = useRouter();
@@ -17,12 +18,18 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
   }, [session, router]);
 
   return (
-    <main className="mx-auto w-full max-w-sm px-4 py-16">
-      <p className="mb-8 text-lg font-semibold text-accent">Planner</p>
-      <h1 className="mb-6 text-2xl font-semibold">
-        {isLogin ? "Log in" : "Create your account"}
-      </h1>
+    <AuthLayout title={isLogin ? "Log in" : "Create your account"}>
       <AuthForm mode={mode} />
+      {isLogin && (
+        <p className="mt-4 text-sm">
+          <Link
+            href="/forgot-password"
+            className="font-medium text-accent underline"
+          >
+            Forgot your password?
+          </Link>
+        </p>
+      )}
       <p className="mt-6 text-sm text-muted">
         {isLogin ? "New here? " : "Already have an account? "}
         <Link
@@ -32,6 +39,6 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
           {isLogin ? "Create an account" : "Log in"}
         </Link>
       </p>
-    </main>
+    </AuthLayout>
   );
 }
